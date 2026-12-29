@@ -18,12 +18,12 @@ Every project on the page has a short trailer with no audio track. Under each on
 | --- | --- |
 | Ratio’d | The real app, played badly for three rounds. The paid AI call was replaced for filming, and no AI replies appear. |
 | CreatorMarket | The real app in guest mode. Prices are its sample data. |
-| Draft Room | The project's own trailer without its sound. |
+| Draft Room | The project's own trailer without its sound. The year counter, 28 seconds in, runs at under half speed so it doesn't flicker. |
 | SEEFood | The accuracy logged in the repo after each training pass. |
 | Break Away | A recreation built from the numbers in the game's scripts, because the repo has no footage. |
 | Hydrotrack | The screen recording from the project's README. |
 
-To replace one, export a 1280 by 720 MP4 without audio to `assets/video/`, add a WebP cover image with the same name, and update its text description in `index.html`. Avoid anything that flickers more than three times a second, which can trigger seizures. Draft Room does not start by itself because its year counter, 28 seconds in, changes about that fast. To let a trailer start by itself, add `data-autoplay` to its `<video>`.
+To replace one, export a 1280 by 720 MP4 without audio to `assets/video/`, add a WebP cover image with the same name, and update its text description in `index.html`. Avoid anything that flickers more than three times a second, which can trigger seizures. To let a trailer start by itself, add `data-autoplay` to its `<video>`.
 
 ## Edit the site
 
