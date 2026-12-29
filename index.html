@@ -35,11 +35,6 @@
         <a href="#contact">Contact</a>
         <a href="https://github.com/Wondrfish">GitHub</a>
       </nav>
-      <button type="button" class="button nav-ask" data-open-concierge hidden>
-        <span class="nav-ask-dot" aria-hidden="true"></span>
-        <span>Ask concierge</span>
-        <kbd aria-hidden="true">/</kbd>
-      </button>
     </div>
   </header>
 
@@ -64,7 +59,7 @@
       <div class="hero-stats" aria-label="Portfolio highlights">
         <div class="stat-item"><strong>6</strong><span>shipped builds</span></div>
         <div class="stat-item"><strong>2</strong><span>2026 hackathon wins</span></div>
-        <div class="stat-item shortcut-stat"><strong><kbd>Ctrl</kbd>+<kbd>K</kbd></strong><span>open concierge</span></div>
+        <div class="stat-item shortcut-stat"><strong><kbd>Ctrl</kbd>+<kbd>K</kbd></strong><span>shortcut</span></div>
       </div>
     </section>
   </div>
@@ -72,10 +67,7 @@
   <main>
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <div class="stage-bar">
-        <div class="stage-heading">
-          <h2 id="projects-title">Featured</h2>
-          <p class="stage-sub">Three builds I’d show you first</p>
-        </div>
+        <h2 id="projects-title">Featured</h2>
 
         <div class="project-tabs" role="tablist" aria-label="Featured projects" hidden>
           <button type="button" class="project-tab" role="tab" id="tab-ratiod" aria-controls="ratiod" aria-selected="true" data-tab-target="ratiod">
@@ -99,11 +91,7 @@
             <div class="trailer">
               <video src="assets/video/ratiod.mp4" poster="assets/video/ratiod.webp" width="1280" height="720" muted playsinline controls preload="none" data-autoplay aria-label="Ratio’d trailer, no sound"></video>
               <div class="trailer-bar">
-                <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>19s, silent</span></p>
-                <details>
-                  <summary>Trailer description</summary>
-                  <p>“You just went viral. Not in a good way.” A post says a celebrity snapped at a reporter and walked off mid-question. The player replies, “That clip was taken out of context.” The timeline piles on for three rounds, and reputation falls from 100% to 28%. The final report says, “You are fully canceled.”</p>
-                </details>
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
             </div>
           </div>
@@ -126,7 +114,6 @@
             </ul>
             <div class="project-actions">
               <a class="button solid" href="https://github.com/Wondrfish/Ratio-d">Code on GitHub</a>
-              <button type="button" class="button" data-ask-project="ratiod" data-prompt="Walk me through Ratio’d: how it works, what I built alone, and why it won HackHounds 2026." hidden>Ask concierge</button>
               <button type="button" class="button ghost-next" data-next-tab="creatormarket" hidden>Next: CreatorMarket →</button>
             </div>
           </div>
@@ -137,11 +124,7 @@
             <div class="trailer">
               <video src="assets/video/creatormarket.mp4" poster="assets/video/creatormarket.webp" width="1280" height="720" muted playsinline controls preload="none" data-autoplay aria-label="CreatorMarket trailer, no sound"></video>
               <div class="trailer-bar">
-                <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>19s, silent · sample prices</span></p>
-                <details>
-                  <summary>Trailer description</summary>
-                  <p>“What if a YouTube channel had a share price?” The app shows Bon Appétit at $73.74 a share, with a price chart. Buying 10 shares moves the price to $74.47. Bars show what sets the score: recent views 70%, subscribers 20%, likes per view 10%. When likes are hidden, views count for 78% and subscribers for 22%.</p>
-                </details>
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
             </div>
           </div>
@@ -165,7 +148,6 @@
             </ul>
             <div class="project-actions">
               <a class="button solid" href="https://github.com/Wondrfish/HackUMBC-stockIDEA">Code on GitHub</a>
-              <button type="button" class="button" data-ask-project="creatormarket" data-prompt="How does CreatorMarket handle scoring, PostgreSQL locking, and idempotency keys?" hidden>Ask concierge</button>
               <button type="button" class="button ghost-next" data-next-tab="draft-room" hidden>Next: Draft Room →</button>
             </div>
           </div>
@@ -177,11 +159,7 @@
               <!-- No data-autoplay: this is the longest and busiest trailer, so it waits for a click. -->
               <video src="assets/video/draft-room.mp4" poster="assets/video/draft-room.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Draft Room trailer, no sound"></video>
               <div class="trailer-bar">
-                <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>41s, silent</span></p>
-                <details>
-                  <summary>Trailer description</summary>
-                  <p>You’re the new general manager of the New York Jets. The owner wants a quarterback with the fourth pick. Rival teams call with trades and you hang up. You draft David Stone, a defensive tackle, instead. A TV analyst gives it a C. The years roll to 2030, your draft gets an F, and “You got fired.”</p>
-                </details>
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
             </div>
           </div>
@@ -204,7 +182,6 @@
             </ul>
             <div class="project-actions">
               <a class="button solid" href="https://github.com/Wondrfish/draft-room">Code on GitHub</a>
-              <button type="button" class="button" data-ask-project="draft-room" data-prompt="Tell me how Draft Room implements deterministic seeding and AI team trade logic." hidden>Ask concierge</button>
               <button type="button" class="button ghost-next" data-next-tab="ratiod" hidden>Back to Ratio’d →</button>
             </div>
           </div>
@@ -222,77 +199,65 @@
       </div>
 
       <div class="grid">
-        <article class="mini-card" id="seefood" aria-labelledby="seefood-title">
-          <div class="mini-media trailer">
-            <video src="assets/video/seefood.mp4" poster="assets/video/seefood.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="SEEFood trailer, no sound"></video>
-            <p class="playback"><button type="button" class="button solid play compact-btn" hidden>Play trailer</button> <span>17s</span></p>
-          </div>
+        <article class="mini-card trailer" id="seefood" aria-labelledby="seefood-title">
+          <video src="assets/video/seefood.mp4" poster="assets/video/seefood.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="SEEFood trailer, no sound"></video>
           <div class="mini-body">
-            <div class="mini-card-head">
-              <h3 id="seefood-title">SEEFood</h3>
-              <span class="mini-badge">ML</span>
+            <div class="mini-top">
+              <div class="mini-card-head">
+                <h3 id="seefood-title">SEEFood</h3>
+                <span class="mini-badge">ML</span>
+              </div>
+              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
             <p class="mini-copy">Sorts food photos into 11 categories. Transfer learning with MobileNetV2 lifted accuracy from ~54% to 82% on 3,347 test photos.</p>
-            <ul class="chips compact" aria-label="SEEFood stack">
-              <li>Python</li>
-              <li>TensorFlow</li>
-              <li>MobileNetV2</li>
-            </ul>
-            <details>
-              <summary>Trailer description</summary>
-              <p>“Teach a computer to see food.” A line chart follows 25 training passes. The first network, trained from scratch, peaks at 53.5%. The second, built on MobileNetV2, stays well above it and gets 82% of 3,347 new photos right.</p>
-            </details>
             <div class="mini-foot">
+              <ul class="chips compact" aria-label="SEEFood stack">
+                <li>Python</li>
+                <li>TensorFlow</li>
+                <li>MobileNetV2</li>
+              </ul>
               <a href="https://github.com/Wondrfish/SEEFood">GitHub →</a>
             </div>
           </div>
         </article>
 
-        <article class="mini-card" id="break-away" aria-labelledby="break-away-title">
-          <div class="mini-media trailer">
-            <video src="assets/video/break-away.mp4" poster="assets/video/break-away.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Break Away trailer, no sound"></video>
-            <p class="playback"><button type="button" class="button solid play compact-btn" hidden>Play trailer</button> <span>20s</span></p>
-          </div>
+        <article class="mini-card trailer" id="break-away" aria-labelledby="break-away-title">
+          <video src="assets/video/break-away.mp4" poster="assets/video/break-away.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Break Away trailer, no sound"></video>
           <div class="mini-body">
-            <div class="mini-card-head">
-              <h3 id="break-away-title">Break Away</h3>
-              <span class="mini-badge">3D Game</span>
+            <div class="mini-top">
+              <div class="mini-card-head">
+                <h3 id="break-away-title">Break Away</h3>
+                <span class="mini-badge">3D Game</span>
+              </div>
+              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
             <p class="mini-copy">3D getaway game. Outrun five police cars for three minutes with shrink, slow-time, and teleport power-ups. Recreated from game scripts.</p>
-            <ul class="chips compact" aria-label="Break Away stack">
-              <li>Unity</li>
-              <li>C#</li>
-            </ul>
-            <details>
-              <summary>Trailer description</summary>
-              <p>A red car races through a blocky 3D city with five police cars behind it. It grabs coins worth 10 points each, then uses three power-ups: shrink to half size, slow time to 30% speed, and teleport. The police catch it, and the game ends on a score of 420.</p>
-            </details>
             <div class="mini-foot">
+              <ul class="chips compact" aria-label="Break Away stack">
+                <li>Unity</li>
+                <li>C#</li>
+              </ul>
               <a href="https://github.com/Wondrfish/Break-Away">GitHub →</a>
             </div>
           </div>
         </article>
 
-        <article class="mini-card" id="hydrotrack" aria-labelledby="hydrotrack-title">
-          <div class="mini-media trailer">
-            <video src="assets/video/hydrotrack.mp4" poster="assets/video/hydrotrack.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Hydrotrack trailer, no sound"></video>
-            <p class="playback"><button type="button" class="button solid play compact-btn" hidden>Play trailer</button> <span>15s</span></p>
-          </div>
+        <article class="mini-card trailer" id="hydrotrack" aria-labelledby="hydrotrack-title">
+          <video src="assets/video/hydrotrack.mp4" poster="assets/video/hydrotrack.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Hydrotrack trailer, no sound"></video>
           <div class="mini-body">
-            <div class="mini-card-head">
-              <h3 id="hydrotrack-title">Hydrotrack</h3>
-              <span class="mini-badge">Android</span>
+            <div class="mini-top">
+              <div class="mini-card-head">
+                <h3 id="hydrotrack-title">Hydrotrack</h3>
+                <span class="mini-badge">Android</span>
+              </div>
+              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
             <p class="mini-copy">Android water tracker saved locally with Room. Entries survive restarts and your daily average updates live. Own screen recording.</p>
-            <ul class="chips compact" aria-label="Hydrotrack stack">
-              <li>Kotlin</li>
-              <li>Room</li>
-            </ul>
-            <details>
-              <summary>Trailer description</summary>
-              <p>“How much water did you drink?” A phone shows the app’s list of entries. Typing 33 glasses and pressing Add Entry raises the daily average from 1.0 to 6.3. Every entry is saved in a database on the phone.</p>
-            </details>
             <div class="mini-foot">
+              <ul class="chips compact" aria-label="Hydrotrack stack">
+                <li>Kotlin</li>
+                <li>Room</li>
+              </ul>
               <a href="https://github.com/Wondrfish/Hydro-track-pt-1">GitHub →</a>
             </div>
           </div>
@@ -302,20 +267,6 @@
 
     <section class="about-band" id="about" aria-labelledby="about-title">
       <div class="wrap lower-grid">
-        <div class="concierge-inline" id="concierge-callout" aria-labelledby="concierge-band-title">
-          <div class="concierge-inline-head">
-            <h2 id="concierge-band-title">Ask the Gemini concierge</h2>
-            <span class="mini-badge">Multi-turn</span>
-          </div>
-          <p>Paste a role or stack requirement to jump straight to the matching build and trailer.</p>
-          <div class="starter-grid">
-            <button type="button" class="starter-chip" data-open-concierge data-prompt="We’re hiring a backend/API engineer who knows PostgreSQL and FastAPI. Which project proves fit best?">Backend &amp; PostgreSQL →</button>
-            <button type="button" class="starter-chip" data-open-concierge data-prompt="Which projects use AI or ML, and what did each one actually solve?">AI &amp; ML work →</button>
-            <button type="button" class="starter-chip" data-open-concierge data-prompt="What are Ajani’s 2026 hackathon wins and what did he build for each?">2026 hackathon wins →</button>
-            <button type="button" class="starter-chip" data-open-concierge data-prompt="Give me a 20-second pitch of Ajani’s best frontend and interactive browser work.">Frontend &amp; browser →</button>
-          </div>
-        </div>
-
         <div class="about-card">
           <h2 id="about-title">About me</h2>
           <p>I’m Ajani (Wondrfish), a software engineer in Baltimore. I’m drawn to the part of an app that decides what happens next — when a team trades a pick, how a viral video moves a price, how a crowd takes a bad apology — and turning those questions into rules I can test.</p>
@@ -367,12 +318,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Floating quick launcher shown once scrolled past hero -->
-  <button type="button" class="concierge-fab" id="concierge-fab" data-open-concierge hidden aria-label="Open Gemini portfolio concierge">
-    <img src="assets/koi.svg" width="26" height="17" alt="">
-    <span>Ask concierge</span>
-  </button>
 
   <!-- Slide-over Portfolio & Role-Fit Concierge drawer -->
   <div class="concierge-backdrop" id="concierge-backdrop" hidden></div>

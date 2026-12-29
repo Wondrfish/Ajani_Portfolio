@@ -1,14 +1,9 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Sticky header frosted elevation + floating concierge FAB reveal after scrolling past the hero.
+// Sticky header frosted elevation when scrolled past the top edge.
 const siteHeader = document.getElementById('site-header');
-const conciergeFab = document.getElementById('concierge-fab');
-const heroPond = document.getElementById('top');
 function syncHeader() {
   if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 18);
-  if (conciergeFab && heroPond) {
-    conciergeFab.classList.toggle('is-visible', heroPond.getBoundingClientRect().bottom < 80);
-  }
 }
 syncHeader();
 window.addEventListener('scroll', syncHeader, { passive: true });
@@ -413,7 +408,7 @@ let busy = false;
 let localTurnCount = 0;
 
 if (drawer && backdrop && form && input) {
-  for (const el of document.querySelectorAll('[data-open-concierge], [data-ask-project]')) {
+  for (const el of document.querySelectorAll('[data-open-concierge]')) {
     el.hidden = false;
   }
 
@@ -648,9 +643,6 @@ if (drawer && backdrop && form && input) {
 
   for (const trigger of document.querySelectorAll('[data-open-concierge]')) {
     trigger.addEventListener('click', () => openConcierge(trigger.dataset.prompt || ''));
-  }
-  for (const askBtn of document.querySelectorAll('[data-ask-project]')) {
-    askBtn.addEventListener('click', () => openConcierge(askBtn.dataset.prompt || ''));
   }
   closeBtn.addEventListener('click', closeConcierge);
   backdrop.addEventListener('click', closeConcierge);

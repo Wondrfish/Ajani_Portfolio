@@ -13,7 +13,7 @@
   --white: #fff;
   --display: Gabarito, "Trebuchet MS", sans-serif;
   --text: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
-  --header-h: 60px;
+  --header-h: 58px;
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +38,6 @@ a:hover { text-decoration-thickness: 3px; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-/* Full widescreen horizontal canvas on PC */
 .wrap { width: min(1600px, 100% - clamp(28px, 4.5vw, 72px)); margin-inline: auto; }
 .skip {
   position: fixed; left: 16px; top: -90px; z-index: 90;
@@ -100,18 +99,8 @@ nav a {
   font-weight: 600; font-size: .95rem; text-decoration-color: transparent;
 }
 nav a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-.nav-ask {
-  padding: 5px 12px; font-size: .9rem;
-  background: rgb(255 255 255 / .62); border-color: var(--border-strong);
-}
-.nav-ask:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.nav-ask:hover kbd { background: rgb(255 255 255 / .2); color: var(--white); border-color: rgb(255 255 255 / .4); }
-.nav-ask-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--gold); box-shadow: 0 0 0 2px rgb(11 46 51 / .22);
-}
 
-/* Compact Horizontal Koi Pond Hero (leaves Featured Stage visible above the fold!) */
+/* Compact Horizontal Koi Pond Hero */
 .pond { position: relative; background: var(--water); overflow: hidden; }
 .water { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero {
@@ -164,18 +153,13 @@ h1 {
 .stat-item strong { font: 800 1.25rem/1.1 var(--display); white-space: nowrap; }
 .stat-item span { font-size: .78rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
-/* Featured Horizontal Stage (Tabbed Master-Detail — no vertical stacking!) */
+/* Featured Horizontal Stage (Tabbed Master-Detail) */
 .projects { padding-block: clamp(20px, 2.4vw, 32px) clamp(20px, 2.2vw, 28px); }
 .stage-bar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 14px 24px; margin-bottom: 14px; flex-wrap: wrap;
 }
-.stage-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.stage-sub { font-size: .92rem; font-weight: 600; color: var(--muted); }
-
-.project-tabs {
-  display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap;
-}
+.project-tabs { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
 .project-tab {
   display: flex; align-items: center; gap: 10px;
   min-height: 48px; padding: 6px 14px;
@@ -244,32 +228,20 @@ h1 {
 .chips.compact li { font-size: .78rem; padding: 3px 8px; }
 
 /* Trailers */
-.trailer { display: grid; gap: 8px; }
 .trailer video {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  border-radius: 11px; background: var(--ink);
-  box-shadow: 0 0 0 1px rgb(11 46 51 / .2); cursor: pointer;
+  background: var(--ink); cursor: pointer;
 }
-.trailer-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 6px 16px;
-}
-.playback {
-  display: flex; align-items: center; gap: 10px;
-  color: var(--muted); font-size: .88rem;
-}
+.project-media .trailer { display: grid; gap: 10px; }
+.project-media .trailer video { border-radius: 12px; box-shadow: 0 0 0 1px rgb(11 46 51 / .2); }
+.trailer-bar { display: flex; align-items: center; gap: 10px; }
 .play { min-width: 7.4em; }
-details p { max-width: 56em; padding-block: 4px 6px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
-summary {
-  display: inline-flex; align-items: center; min-height: 44px;
-  font-weight: 600; font-size: .88rem; color: var(--ink); cursor: pointer;
-}
 
-/* More Work — Horizontal 3-column shelf with side-by-side internal card layout on desktop! */
-.more { padding-block: 6px clamp(24px, 2.8vw, 36px); }
+/* More Builds — Full-width 16:9 trailer cards in a crisp 3-column shelf */
+.more { padding-block: 8px clamp(28px, 3vw, 40px); }
 .section-head {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 10px 20px; margin-bottom: 12px; flex-wrap: wrap;
+  gap: 10px 20px; margin-bottom: 14px; flex-wrap: wrap;
 }
 .inline-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .section-note { font-size: .92rem; color: var(--muted); font-weight: 600; }
@@ -277,43 +249,48 @@ summary {
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 .mini-card {
-  display: grid;
-  grid-template-columns: minmax(170px, .92fr) minmax(0, 1.08fr);
-  gap: 12px 16px;
-  padding: 14px;
-  border-radius: 15px;
-  border: 1.5px solid var(--border);
+  display: flex; flex-direction: column;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
   background: var(--white);
-  align-items: start;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -24px rgb(11 46 51 / .4);
   transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 .mini-card:hover {
   transform: translateY(-2px);
-  border-color: var(--border-strong);
   box-shadow: var(--shadow);
 }
-.mini-media { min-width: 0; }
-.mini-media .playback { gap: 8px; flex-wrap: wrap; }
-.mini-media .play { min-width: 0; width: 100%; }
-.mini-body { display: flex; flex-direction: column; gap: 7px; min-width: 0; height: 100%; }
-.mini-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mini-card h3 { font-size: 1.25rem; line-height: 1.1; }
+.mini-card video {
+  border-bottom: 1px solid var(--border);
+}
+.mini-body {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px 18px 14px; flex: 1 1 auto;
+}
+.mini-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.mini-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mini-card h3 { font-size: 1.38rem; line-height: 1.1; }
 .mini-badge {
-  padding: 3px 8px; border-radius: 999px;
-  background: var(--shallow); font-size: .74rem; font-weight: 600; white-space: nowrap;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--shallow); font-size: .75rem; font-weight: 600; white-space: nowrap;
 }
-.mini-copy { font-size: .86rem; line-height: 1.42; color: var(--ink); }
-.mini-body details summary { min-height: 36px; font-size: .82rem; padding-block: 4px; }
+.mini-copy { font-size: .92rem; line-height: 1.48; color: var(--ink); }
 .mini-foot {
-  margin-top: auto; padding-top: 2px;
-  display: flex; align-items: center; font-weight: 600; font-size: .88rem;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
-.mini-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.mini-foot a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 600; font-size: .9rem; white-space: nowrap;
+}
 
-/* Combined Horizontal Lower Band: Concierge Starters + About + Stack Matrix */
+/* Clean 2-column About + Technical Stack band */
 .about-band {
   background: var(--shallow);
   padding-block: clamp(22px, 2.6vw, 32px);
@@ -321,43 +298,28 @@ summary {
 }
 .lower-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
   align-items: stretch;
-  gap: 16px;
+  gap: 20px;
 }
-.concierge-inline, .about-card, .stack-panel {
-  padding: 18px 20px;
+.about-card, .stack-panel {
+  padding: 20px 24px;
   border-radius: 15px;
   background: var(--white);
   border: 1.5px solid var(--border);
-  display: grid; gap: 10px; align-content: start;
+  display: grid; gap: 10px; align-content: center;
 }
-.concierge-inline {
-  background: linear-gradient(135deg, var(--white) 0%, var(--shallow-soft) 100%);
-  border-color: var(--border-strong);
-}
-.concierge-inline-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.concierge-inline h2, .about-card h2 { font-size: 1.28rem; line-height: 1.15; }
-.concierge-inline p, .about-card p { font-size: .9rem; line-height: 1.5; color: var(--ink); }
-.starter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.starter-chip {
-  display: flex; align-items: center; justify-content: flex-start;
-  min-height: 44px; padding: 6px 10px; text-align: left;
-  border-radius: 9px; border: 1.5px solid var(--border-strong);
-  background: var(--white); color: var(--ink);
-  font: 600 .83rem/1.2 var(--text); cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.starter-chip:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.about-card h2 { font-size: 1.35rem; line-height: 1.15; }
+.about-card p { font-size: .96rem; line-height: 1.55; color: var(--ink); }
 
-.stack-panel h3 { font-size: 1.15rem; }
+.stack-panel h3 { font-size: 1.18rem; }
 dl { display: grid; gap: 8px; }
 dl div {
-  display: grid; grid-template-columns: 7.8em minmax(0, 1fr); align-items: center; gap: 6px 10px;
+  display: grid; grid-template-columns: 8em minmax(0, 1fr); align-items: center; gap: 6px 12px;
   padding-bottom: 8px; border-bottom: 1px solid var(--border);
 }
 dl div:last-child { padding-bottom: 0; border-bottom: 0; }
-dt { font: 600 .88rem/1.25 var(--display); }
+dt { font: 600 .9rem/1.25 var(--display); }
 
 /* Slim Horizontal Footer */
 .deep { background: var(--ink); color: var(--shallow); padding-block: 22px; }
@@ -377,21 +339,6 @@ dt { font: 600 .88rem/1.25 var(--display); }
 .copy:hover { background: var(--shallow); color: var(--ink); border-color: var(--shallow); }
 .signoff { font-size: .82rem; text-align: right; color: var(--shallow); }
 [lang="en-Shaw"] { display: block; font-family: "Noto Sans Shavian", "Segoe UI Historic", sans-serif; }
-
-/* Floating concierge trigger (appears after scrolling past hero) */
-.concierge-fab {
-  position: fixed; right: 20px; bottom: 20px; z-index: 45;
-  display: inline-flex; align-items: center; gap: 9px;
-  min-height: 48px; padding: 8px 16px;
-  border: 2px solid var(--gold); border-radius: 999px;
-  background: var(--ink); color: var(--white);
-  font: 600 .92rem/1 var(--text); cursor: pointer;
-  box-shadow: 0 14px 30px -10px rgb(11 46 51 / .55);
-  opacity: 0; pointer-events: none; transform: translateY(10px);
-  transition: transform .18s ease, opacity .18s ease, background-color .15s ease;
-}
-.concierge-fab.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.concierge-fab:hover { background: var(--ink-soft); transform: translateY(-2px); }
 
 /* Slide-over Portfolio Concierge Drawer */
 .concierge-backdrop {
@@ -474,33 +421,27 @@ dt { font: 600 .88rem/1.25 var(--display); }
 .concierge-form-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .concierge-hint { font-size: .78rem; color: var(--muted); }
 
-/* Responsive graceful collapse for medium & narrow screens */
-@media (max-width: 1280px) {
-  .mini-card { grid-template-columns: 1fr; }
-  .mini-media .play { width: auto; }
-  .lower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stack-panel { grid-column: 1 / -1; }
+/* Responsive collapse */
+@media (max-width: 1120px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1040px) {
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 16px; }
   .hero-stats { width: fit-content; }
   .project { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lower-grid { grid-template-columns: 1fr; }
   .signoff { text-align: left; }
 }
 @media (max-width: 760px) {
   .site-header { position: static; }
   .bar { flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
   nav { gap: 0 14px; font-size: .9rem; }
-  .nav-ask kbd, .shortcut-stat { display: none; }
+  .shortcut-stat { display: none; }
   .stat-item:nth-child(2) { border-right: 0; padding-right: 4px; }
   .grid { grid-template-columns: 1fr; }
-  .lower-grid { grid-template-columns: 1fr; }
-  .starter-grid { grid-template-columns: 1fr; }
   dl div { grid-template-columns: 1fr; gap: 4px; }
   .project-tabs { width: 100%; }
   .project-tab { flex: 1 1 auto; }
-  .concierge-fab { right: 14px; bottom: 14px; }
 }
 @media (max-width: 520px) {
   .project { padding: 16px; }
