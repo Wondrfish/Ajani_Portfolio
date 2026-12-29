@@ -18,7 +18,7 @@ Every project on the page has a short trailer with no audio track. Under each on
 | --- | --- |
 | Ratio’d | The real app, played badly for three rounds. The paid AI call was replaced for filming, and no AI replies appear. |
 | CreatorMarket | The real app in guest mode. Prices are its sample data. |
-| Draft Room | The project's own trailer without its sound. The year counter, 28 seconds in, runs at under half speed so it doesn't flicker. |
+| Draft Room | The project's own trailer without its sound. To cut down flicker, the year counter near the end runs at under half speed, and two fast card swipes (the last trade offers, and the TV analyst's card) are now fades. |
 | SEEFood | The accuracy logged in the repo after each training pass. |
 | Break Away | A recreation built from the numbers in the game's scripts, because the repo has no footage. |
 | Hydrotrack | The screen recording from the project's README. |
