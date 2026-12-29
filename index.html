@@ -3,199 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="Ajani Johnson is a software engineer in Baltimore building backend systems, AI tools and simulations. Explore Ratio’d, CreatorMarket, Draft Room and more.">
-  <title>Ajani Johnson — Software Engineer</title>
-  <link rel="icon" href="assets/fish.svg" type="image/svg+xml">
-  <meta property="og:title" content="Ajani Johnson — Software Engineer">
+  <title>Ajani Johnson, software engineer</title>
+  <meta name="description" content="Ajani Johnson is a software engineer in Baltimore. See short trailers for two hackathon winners, an NFL draft simulator and more.">
+  <meta name="theme-color" content="#8fcbc0">
+  <meta property="og:title" content="Ajani Johnson, software engineer">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Explore my hackathon projects, AI tools and simulations, from a PR crisis simulator to an NFL draft room.">
-  <meta property="og:image" content="https://wondrfish.github.io/Ajani_Portfolio/assets/koi.webp">
-  <meta property="og:image:alt" content="An orange and white pixel-art koi leaping above blue ripples.">
+  <meta property="og:url" content="https://wondrfish.github.io/Ajani_Portfolio/">
+  <meta property="og:description" content="I build software that hands you a hard decision, then shows you how it turned out.">
+  <meta property="og:image" content="https://wondrfish.github.io/Ajani_Portfolio/assets/share.jpg">
+  <meta property="og:image:alt" content="Ajani Johnson’s name over a pond of gold, white and black koi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/koi.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Gabarito:wght@600;800&family=Noto+Sans+Shavian&display=swap">
   <link rel="stylesheet" href="welcome.css">
   <script defer src="portfolio.js"></script>
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#projects">Skip to projects</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.61.23 2.79.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/>
-    </symbol>
-    <symbol id="linkedin" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9h3v10H5zm1.5-5.1a1.79 1.79 0 1 0 0 3.58 1.79 1.79 0 1 0 0-3.58ZM10.3 9h3v1.38h.05a3.26 3.26 0 0 1 2.95-1.65c3.15 0 3.73 2 3.73 4.7V19h-3.1v-4.95c0-1.18-.03-2.69-1.64-2.69-1.64 0-1.89 1.28-1.89 2.6V19h-3.1z"/>
-    </symbol>
-    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="star" viewBox="0 0 9 9">
-      <path fill="currentColor" stroke="none" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/>
-    </symbol>
-    <symbol id="cup" viewBox="0 0 16 16">
-      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h10v1h3v5h-1v1h-2v1h-2v1h-1v1H9v2h3v2H4v-2h3v-2H6v-1H5V9H3V8H1V7H0V2h3zM1 3v3h1v1h2V5H3V3zm12 0v2h-1v2h2V6h1V3zM5 3v3h1v1h1V5H6V3z"/>
-    </symbol>
-    <symbol id="folder" viewBox="0 0 20 16">
-      <path fill="currentColor" stroke="none" d="M0 2h1V1h7v1h1v1h9v1h1v2H3v1H2v4H1v3H0zm3 6h1V7h16v3h-1v3h-1v2H2v-4h1z"/>
-    </symbol>
-    <symbol id="terminal" viewBox="0 0 20 16">
-      <path fill="currentColor" stroke="none" d="M1 1h3v2h2v2h2v2h2v2H8v2H6v2H4v2H1v-2h2v-2h2V9h2V7H5V5H3V3H1zm9 12h9v2h-9z"/>
-    </symbol>
-  </svg>
 
-  <header>
-    <div class="wrap nav-bar">
-      <a class="brand" href="#top" aria-label="Wondrfish home">
-        <img src="assets/fish.svg" width="42" height="31" alt="">Wondrfish
-      </a>
+  <div class="pond" id="top">
+    <canvas class="water" aria-hidden="true"></canvas>
+
+    <header class="bar wrap">
+      <a class="brand" href="#top"><img src="assets/koi.svg" width="44" height="29" alt="">Wondrfish</a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="https://github.com/Wondrfish">GitHub</a>
       </nav>
-      <div class="networks">
-        <a href="https://github.com/Wondrfish" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
-        <a href="https://www.linkedin.com/in/ajani-johnson-682935262/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="name">
-      <div class="intro">
-        <p class="eyebrow"><svg class="icon pixel" aria-hidden="true"><use href="#terminal"/></svg>Hello, I’m</p>
-        <h1 id="name">Ajani Johnson<span>.</span></h1>
-        <p class="role">Software Engineer<span class="cursor" aria-hidden="true">_</span></p>
-        <p class="summary">I build backend systems, AI tools, and interactive simulations in Baltimore, MD.</p>
-        <div class="actions">
-          <a href="#projects" class="button primary">View projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#contact" class="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
+    <section class="hero wrap" aria-labelledby="name">
+      <h1 id="name">Ajani Johnson</h1>
+      <div class="shore">
+        <div class="intro">
+          <p class="pitch">I’m a software engineer. I build software that hands you a hard decision, then shows you how it turned out.</p>
+          <p class="wins">Two of these projects won hackathon prizes in 2026.</p>
+          <div class="actions">
+            <a class="button solid" href="#projects">See the projects</a>
+            <a class="button" href="mailto:Ajanimjohnson@gmail.com">Email me</a>
+          </div>
         </div>
-      </div>
-      <div class="pond" aria-hidden="true">
-        <img class="koi" src="assets/koi.webp" fetchpriority="high" width="1224" height="816" alt="">
-        <svg class="sparkles pixel" viewBox="0 0 600 400">
-          <use href="#star" x="3" y="141" width="16" height="16"/>
-          <use href="#star" x="482" y="24" width="20" height="20"/>
-          <use href="#star" x="298" y="32" width="9" height="9"/>
-          <use href="#star" x="129" y="291" width="11" height="11"/>
-          <use href="#star" x="573" y="308" width="14" height="14"/>
-        </svg>
+        <button type="button" class="button pause" hidden>Pause the fish</button>
       </div>
     </section>
+  </div>
 
-    <section id="projects" class="section" aria-labelledby="project-title">
-      <div class="section-head">
-        <h2 id="project-title"><svg class="icon pixel" aria-hidden="true"><use href="#folder"/></svg>Selected projects</h2>
-        <a class="text-link" href="https://github.com/Wondrfish?tab=repositories" target="_blank" rel="noopener noreferrer">View all on GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
+  <main>
+    <section class="projects wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">The three I’d show you first</h2>
 
-      <div class="cards">
-        <article class="project">
-          <img class="cover" src="assets/ratio.webp" width="864" height="486" alt="A broken heart in a chat bubble above a purple skyline">
-          <div class="description">
-            <div class="recognition"><svg class="icon pixel" aria-hidden="true"><use href="#cup"/></svg>1st overall · HackHounds 2026</div>
-            <h3><a href="https://github.com/Wondrfish/Ratio-d" target="_blank" rel="noopener noreferrer">Ratio’d <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p>Can you survive going viral? Respond to a PR crisis as five AI personas react to what you say and how you say it.</p>
-            <ul class="tags"><li>React</li><li>FastAPI</li><li>Claude</li></ul>
-            <button class="more" type="button" hidden>Behind the build <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <template>
-              <p>In three rounds, you have to answer a journalist, calm a sponsor and face a crowd that quotes your own words back at you. You can type a response or record a video apology.</p>
-              <p>FastAPI gives each persona a distinct perspective and updates the reputation score after each round. If server transcription is unavailable, the app can use the browser’s speech recognition.</p>
-              <p>My solo entry won first place overall, Best Everyday Use and Best Solo at HackHounds 2026.</p>
-            </template>
-          </div>
-        </article>
-        <article class="project">
-          <img class="cover" src="assets/market.webp" width="864" height="486" alt="Gold play-button coins against a green stock chart">
-          <div class="description">
-            <div class="recognition"><svg class="icon pixel" aria-hidden="true"><use href="#cup"/></svg>Track winner · hackUMBC 2026</div>
-            <h3><a href="https://github.com/Wondrfish/HackUMBC-stockIDEA" target="_blank" rel="noopener noreferrer">CreatorMarket <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p>Practice investing by trading virtual shares in YouTube creators. Channel performance drives prices in a simulated market.</p>
-            <ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
-            <button class="more" type="button" hidden>Behind the build <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <template>
-              <p>What if you had invested in your favorite YouTuber before their big break? CreatorMarket lets you research channels, build a watchlist and test that idea with virtual money.</p>
-              <p>The pricing model weighs video performance, subscribers and engagement. It adjusts the weights when a creator hides a metric. PostgreSQL keeps the history of trades and portfolios between sessions.</p>
-              <p>CreatorMarket won the T. Rowe Price NextGen Finance Innovation Challenge at hackUMBC 2026.</p>
-            </template>
-          </div>
-        </article>
-        <article class="project">
-          <img class="cover" src="assets/draft.webp" width="864" height="486" alt="A football on the field in a stadium at sunset">
-          <div class="description">
-            <div class="recognition game"><svg class="icon pixel" aria-hidden="true"><use href="#terminal"/></svg>Sports simulation · 2026</div>
-            <h3><a href="https://github.com/Wondrfish/draft-room" target="_blank" rel="noopener noreferrer">Draft Room <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p>Draft for an NFL team, scout 250 prospects and negotiate trades. Fast-forward three years to see if you kept your job.</p>
-            <ul class="tags"><li>JavaScript</li><li>Three.js</li><li>Python</li></ul>
-            <button class="more" type="button" hidden>Behind the build <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <template>
-              <p>You have the fourth pick, two scouts disagree on the best prospect and a trade offer lands on your desk. Every one of the 32 teams has its own needs and scouting priorities.</p>
-              <p>Python combines scouting boards and depth charts into a single data file. The browser handles all 99 picks using seeded randomness, so the simulation can run offline and tests can replay a draft.</p>
-              <p>Three.js renders the helmets and football, with SVG illustrations for browsers without WebGL.</p>
-              <a class="text-link" href="https://github.com/Wondrfish/draft-room/blob/main/docs/brag.mp4" target="_blank" rel="noopener noreferrer">View the trailer on GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-            </template>
-          </div>
-        </article>
-      </div>
+      <article class="project" id="ratiod" aria-labelledby="ratiod-title">
+        <div class="title">
+          <h3 id="ratiod-title">Ratio’d</h3>
+          <p class="award">1st place overall, HackHounds 2026</p>
+          <p class="question">You’re trending for the worst possible reason. What do you say?</p>
+        </div>
+        <div class="trailer">
+          <video src="assets/video/ratiod.mp4" poster="assets/video/ratiod.webp" width="1280" height="720" muted playsinline controls preload="none" data-autoplay aria-label="Ratio’d trailer, no sound"></video>
+          <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>19 seconds, no sound</span></p>
+          <details>
+            <summary>What happens in the Ratio’d trailer</summary>
+            <p>“You just went viral. Not in a good way.” A post says a celebrity snapped at a reporter and walked off mid-question. The player replies, “That clip was taken out of context.” The timeline piles on for three rounds, and reputation falls from 100% to 28%. The final report says, “You are fully canceled.”</p>
+          </details>
+        </div>
+        <div class="story">
+          <p>You get three rounds to talk your way out of a public scandal. Five AI personas, from an angry mob to a nervous sponsor, answer what you wrote and move your reputation score. Record a video apology and it judges your tone on camera too.</p>
+          <p>I built it alone. It also won Best Everyday Use and Best Solo.</p>
+          <p class="stack">React, FastAPI, Claude, Whisper</p>
+          <a class="button" href="https://github.com/Wondrfish/Ratio-d">Ratio’d code on GitHub</a>
+        </div>
+      </article>
 
-      <details class="archive">
-        <summary>More projects<span aria-hidden="true"></span></summary>
-        <ul>
-          <li><a href="https://github.com/Wondrfish/SEEFood" target="_blank" rel="noopener noreferrer">
-            <strong>SEEFood</strong><span>A food image classifier that reached 82.04% accuracy on its test set with MobileNetV2.</span><small>TensorFlow · Keras</small><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-          </a></li>
-          <li><a href="https://github.com/Wondrfish/Hydro-track-pt-1" target="_blank" rel="noopener noreferrer">
-            <strong>Hydrotrack</strong><span>An Android water tracker that saves entries on the device and updates your running average.</span><small>Kotlin · Room</small><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-          </a></li>
-          <li><a href="https://github.com/Wondrfish/WONDRtranscribe" target="_blank" rel="noopener noreferrer">
-            <strong>WONDRtranscribe</strong><span>A small desktop script that records a voice clip, plays it back and transcribes it locally.</span><small>Python · Whisper</small><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-          </a></li>
-        </ul>
-      </details>
+      <article class="project" id="creatormarket" aria-labelledby="creatormarket-title">
+        <div class="title">
+          <h3 id="creatormarket-title">CreatorMarket</h3>
+          <p class="award">Challenge winner, hackUMBC 2026</p>
+          <p class="question">Which YouTuber would you have bought early?</p>
+        </div>
+        <div class="trailer">
+          <video src="assets/video/creatormarket.mp4" poster="assets/video/creatormarket.webp" width="1280" height="720" muted playsinline controls preload="none" data-autoplay aria-label="CreatorMarket trailer, no sound"></video>
+          <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>19 seconds, no sound. Prices are sample data.</span></p>
+          <details>
+            <summary>What happens in the CreatorMarket trailer</summary>
+            <p>“What if a YouTube channel had a share price?” The app shows Bon Appétit at $73.74 a share, with a price chart. Buying 10 shares moves the price to $74.47. Bars show what sets the score: recent views 70%, subscribers 20%, likes per view 10%. When likes are hidden, views count for 78% and subscribers for 22%.</p>
+          </details>
+        </div>
+        <div class="story">
+          <p>A paper-trading app where YouTube channels are the stocks. Recent video performance sets 70% of a channel’s score, subscribers 20% and engagement 10%. If a creator hides a number, the rest are reweighted.</p>
+          <p>Trades lock the portfolio in PostgreSQL and carry an idempotency key, so a repeated request returns the original order instead of buying twice.</p>
+          <p>It won T. Rowe Price’s NextGen Finance Innovation Challenge.</p>
+          <p class="stack">React, FastAPI, PostgreSQL, YouTube API, Gemini</p>
+          <a class="button" href="https://github.com/Wondrfish/HackUMBC-stockIDEA">CreatorMarket code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project" id="draft-room" aria-labelledby="draft-room-title">
+        <div class="title">
+          <h3 id="draft-room-title">Draft Room</h3>
+          <p class="question">You get three rounds to fix your NFL team. Do you still have a job in three years?</p>
+        </div>
+        <div class="trailer">
+          <!-- No data-autoplay: the year counter at 28 seconds changes fast enough to flicker. -->
+          <video src="assets/video/draft-room.mp4" poster="assets/video/draft-room.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Draft Room trailer, no sound"></video>
+          <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>38 seconds, no sound</span></p>
+          <details>
+            <summary>What happens in the Draft Room trailer</summary>
+            <p>You’re the new general manager of the New York Jets. The owner wants a quarterback with the fourth pick. Rival teams call with trades and you hang up. You draft David Stone, a defensive tackle, instead. A TV analyst gives it a C. The years roll to 2030, your draft gets an F, and “You got fired.”</p>
+          </details>
+        </div>
+        <div class="story">
+          <p>Pick any of the 32 teams, scout 250 prospects and take calls from rivals who want your picks. Every computer-run team drafts from its own board and its own needs.</p>
+          <p>It runs entirely in the browser. Every draft comes from a seed, so I can replay one exactly. 78 automated tests cover the picks, trades and outcomes.</p>
+          <p class="stack">JavaScript, Three.js, GSAP, Python</p>
+          <a class="button" href="https://github.com/Wondrfish/draft-room">Draft Room code on GitHub</a>
+        </div>
+      </article>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-title">
-      <h2 id="about-title"><svg class="icon pixel" aria-hidden="true"><use href="#terminal"/></svg>About me</h2>
-      <div class="about-body">
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title">Also worth a look</h2>
+      <div class="grid">
+        <article aria-labelledby="seefood-title">
+          <h3 id="seefood-title">SEEFood</h3>
+          <div class="trailer">
+            <video src="assets/video/seefood.mp4" poster="assets/video/seefood.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="SEEFood trailer, no sound"></video>
+            <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>17 seconds, no sound</span></p>
+          </div>
+          <p>Sorts food photos into 11 categories. My first network, trained from scratch, stalled near 54% in validation. Transfer learning took it to 82% on the test set.</p>
+          <p class="stack">Python, TensorFlow, MobileNetV2</p>
+          <details>
+            <summary>What happens in the SEEFood trailer</summary>
+            <p>“Teach a computer to see food.” A line chart follows 25 training passes. The first network, trained from scratch, peaks at 53.5%. The second, built on MobileNetV2, stays well above it and gets 82% of 3,347 new photos right.</p>
+          </details>
+          <p class="links"><a href="https://github.com/Wondrfish/SEEFood">SEEFood code on GitHub</a></p>
+        </article>
+        <article aria-labelledby="break-away-title">
+          <h3 id="break-away-title">Break Away</h3>
+          <div class="trailer">
+            <video src="assets/video/break-away.mp4" poster="assets/video/break-away.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Break Away trailer, no sound"></video>
+            <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>20 seconds, no sound</span></p>
+          </div>
+          <p>A 3D getaway game. Outrun the police for three minutes, grabbing cash and power-ups that shrink you, slow time or teleport you.</p>
+          <p class="stack">Unity, C#. The trailer is recreated from the game’s scripts, not captured gameplay.</p>
+          <details>
+            <summary>What happens in the Break Away trailer</summary>
+            <p>A red car races through a blocky 3D city with five police cars behind it. It grabs coins worth 10 points each, then uses three power-ups: shrink to half size, slow time to 30% speed, and teleport. The police catch it, and the game ends on a score of 420.</p>
+          </details>
+          <p class="links"><a href="https://github.com/Wondrfish/Break-Away">Break Away code on GitHub</a></p>
+        </article>
+        <article aria-labelledby="hydrotrack-title">
+          <h3 id="hydrotrack-title">Hydrotrack</h3>
+          <div class="trailer">
+            <video src="assets/video/hydrotrack.mp4" poster="assets/video/hydrotrack.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Hydrotrack trailer, no sound"></video>
+            <p class="playback"><button type="button" class="button solid play" hidden>Play trailer</button> <span>15 seconds, no sound</span></p>
+          </div>
+          <p>An Android water tracker. Entries are saved on the phone and survive a restart, and your average updates as you log.</p>
+          <p class="stack">Kotlin, Room. The trailer uses the app’s own screen recording.</p>
+          <details>
+            <summary>What happens in the Hydrotrack trailer</summary>
+            <p>“How much water did you drink?” A phone shows the app’s list of entries. Typing 33 glasses and pressing Add Entry raises the daily average from 1.0 to 6.3. Every entry is saved in a database on the phone.</p>
+          </details>
+          <p class="links"><a href="https://github.com/Wondrfish/Hydro-track-pt-1">Hydrotrack code on GitHub</a></p>
+        </article>
+      </div>
+      <p class="links"><a href="https://github.com/Wondrfish?tab=repositories">All repositories on GitHub</a></p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
         <div>
-          <p>I’m Ajani, a software engineer in Baltimore. On GitHub, I go by <a href="https://github.com/Wondrfish" target="_blank" rel="noopener noreferrer">Wondrfish</a>. I’m drawn to the parts of an app that decide what happens next.</p>
-          <p>In Draft Room, that means figuring out when a team should trade a pick. In CreatorMarket, it means deciding how much a viral video should move a price. I like turning those questions into rules I can test.</p>
+          <h2 id="about-title">About me</h2>
+          <p>I’m Ajani, a software engineer in Baltimore. On GitHub I go by Wondrfish.</p>
+          <p>I’m drawn to the part of an app that decides what happens next: when a team should trade a pick, how far a viral video should move a price, how a crowd takes a bad apology. I like turning those questions into rules I can test.</p>
         </div>
         <dl>
           <div><dt>Backend</dt><dd>Python, Go, FastAPI, PHP</dd></div>
           <div><dt>Frontend</dt><dd>React, JavaScript, HTML, CSS</dd></div>
-          <div><dt>Data &amp; AI</dt><dd>PostgreSQL, TensorFlow, Keras</dd></div>
+          <div><dt>Data and AI</dt><dd>PostgreSQL, Claude API, TensorFlow, Keras</dd></div>
           <div><dt>DevOps</dt><dd>Docker, GitHub Actions, Linux</dd></div>
+          <div><dt>Games and mobile</dt><dd>Unity, C#, Three.js, Kotlin</dd></div>
         </dl>
       </div>
     </section>
-
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Get in touch<span>.</span></h2>
-        <div class="email">
-          <a href="mailto:Ajanimjohnson@gmail.com">Ajanimjohnson@gmail.com</a>
-          <button id="copy" type="button" aria-label="Copy email address" title="Copy email address" hidden>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg>
-          </button>
-          <span class="copy-status" role="status"></span>
-        </div>
-      </div>
-      <div class="social">
-        <a class="text-link" href="https://github.com/Wondrfish" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-        <a class="text-link" href="https://www.linkedin.com/in/ajani-johnson-682935262/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-        <a class="text-link" href="https://bsky.app/profile/wondrfish.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
-    </section>
   </main>
-  <footer class="wrap">
-    <div><img src="assets/fish.svg" width="30" height="22" alt=""> © <span id="year">2026</span> Ajani Johnson</div>
-    <a href="#top" class="text-link">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+
+  <footer class="deep" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="email"><a href="mailto:Ajanimjohnson@gmail.com">Ajanimjohnson@gmail.com</a> <button type="button" class="button copy" hidden>Copy email</button> <span role="status"></span></p>
+      <p class="links">
+        <a href="https://github.com/Wondrfish">GitHub</a>
+        <a href="https://www.linkedin.com/in/ajani-johnson-682935262/">LinkedIn</a>
+        <a href="https://bsky.app/profile/wondrfish.bsky.social">Bluesky</a>
+      </p>
+      <div class="signoff">
+        <p><span lang="en-Shaw" aria-hidden="true">𐑢𐑳𐑯𐑕 𐑥𐑷𐑮 𐑳𐑯𐑑𐑵 𐑞 𐑚𐑮𐑰𐑗, 𐑛𐑦𐑮 𐑓𐑮𐑧𐑯𐑛𐑟, 𐑢𐑳𐑯𐑕 𐑥𐑷𐑮</span> Once more unto the breach, dear friends, once more</p>
+        <p>© <span id="year">2026</span> Ajani Johnson</p>
+      </div>
+    </div>
   </footer>
-  <dialog aria-labelledby="detail-title">
-    <form method="dialog">
-      <button aria-label="Close project details" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-    </form>
-    <div class="detail-body"></div>
-  </dialog>
 </body>
 </html>

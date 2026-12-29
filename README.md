@@ -1,29 +1,49 @@
-# Ajani Johnson · Wondrfish
+# Ajani Johnson, Wondrfish
 
-[Visit the portfolio](https://wondrfish.github.io/Ajani_Portfolio/) · [GitHub profile](https://github.com/Wondrfish)
+[Visit the portfolio](https://wondrfish.github.io/Ajani_Portfolio/) or see [my GitHub profile](https://github.com/Wondrfish).
 
-I'm a software engineer based in Baltimore. These are three of the projects featured on my site.
+I'm a software engineer in Baltimore. I build software that hands you a hard decision, then shows you how it turned out.
 
-| Project | What you can do |
+| Project | What you decide |
 | --- | --- |
-| [Ratio’d](https://github.com/Wondrfish/Ratio-d) | Respond to a PR crisis as five AI personas react. First place overall at HackHounds 2026. |
-| [CreatorMarket](https://github.com/Wondrfish/HackUMBC-stockIDEA) | Trade virtual shares in YouTube creators. Winner of the T. Rowe Price NextGen Finance Innovation Challenge at hackUMBC 2026. |
-| [Draft Room](https://github.com/Wondrfish/draft-room) | Manage an NFL draft, make trades and see how a rookie class develops over three years. |
+| [Ratio’d](https://github.com/Wondrfish/Ratio-d) | What to say when you're trending for the worst reason. First place overall at HackHounds 2026. |
+| [CreatorMarket](https://github.com/Wondrfish/HackUMBC-stockIDEA) | Which YouTuber to buy early. Winner of the T. Rowe Price NextGen Finance Innovation Challenge at hackUMBC 2026. |
+| [Draft Room](https://github.com/Wondrfish/draft-room) | How to fix an NFL team in three rounds and still have a job in three years. |
 
-## Preview and edit
+## The trailers
 
-Open `index.html` in a browser. To test both entry points with PHP, run `php -S 127.0.0.1:8000` from the repository root and visit [the homepage](http://127.0.0.1:8000/) or [welcome.php](http://127.0.0.1:8000/welcome.php).
+Every project on the page has a short trailer with no audio track. Under each one, “What happens in the trailer” describes it in text. Ratio’d and CreatorMarket play once when they scroll into view, and the rest wait for a click. Visitors who ask their device for reduced motion or less data only get a trailer when they press Play.
 
-- Edit the project cards, their detail templates and the extra project list in `index.html`.
-- Change the layout and colors in `welcome.css`. The illustrations, logo and fonts are local to `assets/`.
-- `portfolio.js` opens project notes and enables email copying on supported browsers. All six repositories and the email link remain accessible with JavaScript disabled.
+| Trailer | What it shows |
+| --- | --- |
+| Ratio’d | The real app, played badly for three rounds. The paid AI call was replaced for filming, and no AI replies appear. |
+| CreatorMarket | The real app in guest mode. Prices are its sample data. |
+| Draft Room | The project's own trailer without its sound. |
+| SEEFood | The accuracy logged in the repo after each training pass. |
+| Break Away | A recreation built from the numbers in the game's scripts, because the repo has no footage. |
+| Hydrotrack | The screen recording from the project's README. |
+
+To replace one, export a 1280 by 720 MP4 without audio to `assets/video/`, add a WebP cover image with the same name, and update its text description in `index.html`. Avoid anything that flickers more than three times a second, which can trigger seizures. Draft Room does not start by itself because its year counter, 28 seconds in, changes about that fast. To let a trailer start by itself, add `data-autoplay` to its `<video>`.
+
+## Edit the site
+
+There is no build step. Open `index.html` in a browser.
+
+- `index.html` holds all the text and project details.
+- `welcome.css` holds the layout and colors.
+- `portfolio.js` draws the pond, plays the trailers and copies the email address. Without it, the projects and links still work and the browser shows its own video controls.
+- `assets/video/` holds the trailers and their cover images.
+
+The pond stays still for visitors who ask their device for reduced motion, and anyone can pause it.
+
+When you change the page, keep links and buttons at least 44 pixels tall, keep text readable against its background (4.5 to 1), and check a phone-sized window with text at 200%.
 
 ## Hosting
 
-GitHub Pages serves the static homepage from the repository root. No build step is required.
+GitHub Pages serves the site from the root of `main`.
 
-The [InfinityFree site](https://ajanijohnsonswe.great-site.net/) uses separate hosting. For a manual deployment, upload `index.html`, `welcome.php`, `welcome.css`, `portfolio.js` and the complete `assets/` directory to the site's web root. The original `welcome.php` route reads the same HTML as the homepage.
+The [InfinityFree site](https://ajanijohnsonswe.great-site.net/) is separate. To update it, upload `index.html`, `welcome.php`, `welcome.css`, `portfolio.js` and the `assets/` folder to its web root. `welcome.php` serves the same page as `index.html`.
 
 ## Credits
 
-Inter, Jersey 10 and IBM Plex Mono are distributed under the SIL Open Font License. License files are in [assets/fonts](assets/fonts/). The pixel-art covers are illustrations of the projects. The site code uses the [MIT license](https://opensource.org/licenses/MIT).
+Gabarito, Atkinson Hyperlegible Next and Noto Sans Shavian load from Google Fonts under the SIL Open Font License. The site code uses the [MIT license](https://opensource.org/licenses/MIT).
