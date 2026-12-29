@@ -30,7 +30,7 @@
       <a class="brand" href="#top"><img src="assets/koi.svg" width="38" height="25" alt="">Wondrfish</a>
       <nav aria-label="Main">
         <a href="#projects">Featured</a>
-        <a href="#more">More work</a>
+        <a href="#more">More builds</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://github.com/Wondrfish">GitHub</a>
@@ -65,7 +65,7 @@
   </div>
 
   <main>
-    <section class="projects wrap" id="projects" aria-labelledby="projects-title">
+    <section class="projects wrap" id="projects" data-tab-group aria-labelledby="projects-title">
       <div class="stage-bar">
         <h2 id="projects-title">Featured</h2>
 
@@ -189,76 +189,120 @@
       </div>
     </section>
 
-    <section class="more wrap" id="more" aria-labelledby="more-title">
-      <div class="section-head">
+    <section class="projects more wrap" id="more" data-tab-group aria-labelledby="more-title">
+      <div class="stage-bar">
         <div class="inline-head">
           <h2 id="more-title">More builds</h2>
-          <span class="section-note">ML, 3D gameplay, and Android</span>
+          <a class="section-repo-link" href="https://github.com/Wondrfish?tab=repositories">All repos on GitHub →</a>
         </div>
-        <a class="button compact-btn" href="https://github.com/Wondrfish?tab=repositories">All repos on GitHub</a>
+
+        <div class="project-tabs" role="tablist" aria-label="More builds" hidden>
+          <button type="button" class="project-tab" role="tab" id="tab-seefood" aria-controls="seefood" aria-selected="true" data-tab-target="seefood">
+            <span class="tab-num">04</span>
+            <span class="tab-copy"><strong>SEEFood</strong><small>ML · 82% accuracy</small></span>
+          </button>
+          <button type="button" class="project-tab" role="tab" id="tab-break-away" aria-controls="break-away" aria-selected="false" tabindex="-1" data-tab-target="break-away">
+            <span class="tab-num">05</span>
+            <span class="tab-copy"><strong>Break Away</strong><small>Unity · 3D Game</small></span>
+          </button>
+          <button type="button" class="project-tab" role="tab" id="tab-hydrotrack" aria-controls="hydrotrack" aria-selected="false" tabindex="-1" data-tab-target="hydrotrack">
+            <span class="tab-num">06</span>
+            <span class="tab-copy"><strong>Hydrotrack</strong><small>Android · Kotlin</small></span>
+          </button>
+        </div>
       </div>
 
-      <div class="grid">
-        <article class="mini-card trailer" id="seefood" aria-labelledby="seefood-title">
-          <video src="assets/video/seefood.mp4" poster="assets/video/seefood.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="SEEFood trailer, no sound"></video>
-          <div class="mini-body">
-            <div class="mini-top">
-              <div class="mini-card-head">
-                <h3 id="seefood-title">SEEFood</h3>
-                <span class="mini-badge">ML</span>
+      <div class="stage-panels">
+        <article class="project" id="seefood" role="tabpanel" aria-labelledby="seefood-title">
+          <div class="project-media">
+            <div class="trailer">
+              <video src="assets/video/seefood.mp4" poster="assets/video/seefood.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="SEEFood trailer, no sound"></video>
+              <div class="trailer-bar">
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
-              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
-            <p class="mini-copy">Sorts food photos into 11 categories. Transfer learning with MobileNetV2 lifted accuracy from ~54% to 82% on 3,347 test photos.</p>
-            <div class="mini-foot">
-              <ul class="chips compact" aria-label="SEEFood stack">
-                <li>Python</li>
-                <li>TensorFlow</li>
-                <li>MobileNetV2</li>
-              </ul>
-              <a href="https://github.com/Wondrfish/SEEFood">GitHub →</a>
+          </div>
+          <div class="project-info">
+            <div class="project-header">
+              <span class="project-num" aria-hidden="true">04</span>
+              <p class="project-tag">ML · Computer Vision</p>
+            </div>
+            <h3 id="seefood-title">SEEFood</h3>
+            <p class="question">Can transfer learning beat a CNN trained from scratch?</p>
+            <div class="story">
+              <p>Sorts food photos into 11 categories. My first network, trained from scratch, stalled near 54% in validation across 25 training passes.</p>
+              <p>Switching to transfer learning with MobileNetV2 lifted test accuracy to 82% on 3,347 unseen photos.</p>
+            </div>
+            <ul class="chips" aria-label="SEEFood stack">
+              <li>Python</li>
+              <li>TensorFlow</li>
+              <li>MobileNetV2</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button solid" href="https://github.com/Wondrfish/SEEFood">Code on GitHub</a>
+              <button type="button" class="button ghost-next" data-next-tab="break-away" hidden>Next: Break Away →</button>
             </div>
           </div>
         </article>
 
-        <article class="mini-card trailer" id="break-away" aria-labelledby="break-away-title">
-          <video src="assets/video/break-away.mp4" poster="assets/video/break-away.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Break Away trailer, no sound"></video>
-          <div class="mini-body">
-            <div class="mini-top">
-              <div class="mini-card-head">
-                <h3 id="break-away-title">Break Away</h3>
-                <span class="mini-badge">3D Game</span>
+        <article class="project" id="break-away" role="tabpanel" aria-labelledby="break-away-title">
+          <div class="project-media">
+            <div class="trailer">
+              <video src="assets/video/break-away.mp4" poster="assets/video/break-away.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Break Away trailer, no sound"></video>
+              <div class="trailer-bar">
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
-              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
-            <p class="mini-copy">3D getaway game. Outrun five police cars for three minutes with shrink, slow-time, and teleport power-ups. Recreated from game scripts.</p>
-            <div class="mini-foot">
-              <ul class="chips compact" aria-label="Break Away stack">
-                <li>Unity</li>
-                <li>C#</li>
-              </ul>
-              <a href="https://github.com/Wondrfish/Break-Away">GitHub →</a>
+          </div>
+          <div class="project-info">
+            <div class="project-header">
+              <span class="project-num" aria-hidden="true">05</span>
+              <p class="project-tag">3D Game · Unity</p>
+            </div>
+            <h3 id="break-away-title">Break Away</h3>
+            <p class="question">Outrun five police cars for three minutes.</p>
+            <div class="story">
+              <p>A 3D getaway game where you weave through a city grabbing coins and power-ups that shrink you, slow time to 30% speed, or teleport you out of a trap.</p>
+              <p>The trailer is recreated from the game’s C# scripts rather than captured gameplay.</p>
+            </div>
+            <ul class="chips" aria-label="Break Away stack">
+              <li>Unity</li>
+              <li>C#</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button solid" href="https://github.com/Wondrfish/Break-Away">Code on GitHub</a>
+              <button type="button" class="button ghost-next" data-next-tab="hydrotrack" hidden>Next: Hydrotrack →</button>
             </div>
           </div>
         </article>
 
-        <article class="mini-card trailer" id="hydrotrack" aria-labelledby="hydrotrack-title">
-          <video src="assets/video/hydrotrack.mp4" poster="assets/video/hydrotrack.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Hydrotrack trailer, no sound"></video>
-          <div class="mini-body">
-            <div class="mini-top">
-              <div class="mini-card-head">
-                <h3 id="hydrotrack-title">Hydrotrack</h3>
-                <span class="mini-badge">Android</span>
+        <article class="project" id="hydrotrack" role="tabpanel" aria-labelledby="hydrotrack-title">
+          <div class="project-media">
+            <div class="trailer">
+              <video src="assets/video/hydrotrack.mp4" poster="assets/video/hydrotrack.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="Hydrotrack trailer, no sound"></video>
+              <div class="trailer-bar">
+                <button type="button" class="button solid play" hidden>Play trailer</button>
               </div>
-              <button type="button" class="button solid play compact-btn" hidden>Play trailer</button>
             </div>
-            <p class="mini-copy">Android water tracker saved locally with Room. Entries survive restarts and your daily average updates live. Own screen recording.</p>
-            <div class="mini-foot">
-              <ul class="chips compact" aria-label="Hydrotrack stack">
-                <li>Kotlin</li>
-                <li>Room</li>
-              </ul>
-              <a href="https://github.com/Wondrfish/Hydro-track-pt-1">GitHub →</a>
+          </div>
+          <div class="project-info">
+            <div class="project-header">
+              <span class="project-num" aria-hidden="true">06</span>
+              <p class="project-tag">Android · Local DB</p>
+            </div>
+            <h3 id="hydrotrack-title">Hydrotrack</h3>
+            <p class="question">Log water fast and keep every entry across restarts.</p>
+            <div class="story">
+              <p>An Android water tracker backed by Room on the phone. Every logged entry persists across restarts and updates your daily average immediately.</p>
+              <p>The trailer uses the app’s own screen recording.</p>
+            </div>
+            <ul class="chips" aria-label="Hydrotrack stack">
+              <li>Kotlin</li>
+              <li>Room</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button solid" href="https://github.com/Wondrfish/Hydro-track-pt-1">Code on GitHub</a>
+              <button type="button" class="button ghost-next" data-next-tab="seefood" hidden>Back to SEEFood →</button>
             </div>
           </div>
         </article>
@@ -270,6 +314,11 @@
         <div class="about-card">
           <h2 id="about-title">About me</h2>
           <p>I’m Ajani (Wondrfish), a software engineer in Baltimore. I’m drawn to the part of an app that decides what happens next — when a team trades a pick, how a viral video moves a price, how a crowd takes a bad apology — and turning those questions into rules I can test.</p>
+          <ul class="chips compact" aria-label="Highlights">
+            <li>Baltimore, MD</li>
+            <li>HackHounds 2026 1st</li>
+            <li>hackUMBC 2026 Winner</li>
+          </ul>
         </div>
 
         <div class="stack-panel">
@@ -291,7 +340,7 @@
               <dt>DevOps</dt>
               <dd><ul class="chips compact"><li>Docker</li><li>GitHub Actions</li><li>Linux</li></ul></dd>
             </div>
-            <div>
+            <div class="span-row">
               <dt>Games &amp; mobile</dt>
               <dd><ul class="chips compact"><li>Unity</li><li>C#</li><li>Three.js</li><li>Kotlin</li></ul></dd>
             </div>

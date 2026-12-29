@@ -247,59 +247,67 @@ new ResizeObserver(() => {
 }).observe(pond);
 
 // =========================================================================
-// Horizontal Featured Project Tabs (Master-Detail Switcher)
-// Progressive enhancement: without JS all 3 featured projects display inline.
+// Horizontal Project Tab Groups (Featured 01-03 + More builds 04-06)
+// Progressive enhancement: without JS all panels display inline.
 // =========================================================================
-const tabList = document.querySelector('.project-tabs');
-const tabButtons = Array.from(document.querySelectorAll('.project-tab'));
-const featuredIds = tabButtons.map((b) => b.dataset.tabTarget);
-const panels = featuredIds.map((id) => document.getElementById(id)).filter(Boolean);
+const tabGroups = [];
+const projectToGroup = new Map();
 
-function activateFeaturedTab(targetId, focusTab = false) {
-  if (!featuredIds.includes(targetId)) return;
-  for (const btn of tabButtons) {
-    const active = btn.dataset.tabTarget === targetId;
-    btn.setAttribute('aria-selected', String(active));
-    btn.tabIndex = active ? 0 : -1;
-    if (active && focusTab) btn.focus();
-  }
-  for (const panel of panels) {
-    const active = panel.id === targetId;
-    panel.hidden = !active;
-    if (!active) {
-      const vid = panel.querySelector('video');
-      if (vid && !vid.paused) vid.pause();
+for (const groupEl of document.querySelectorAll('[data-tab-group]')) {
+  const tabList = groupEl.querySelector('.project-tabs');
+  const tabButtons = Array.from(groupEl.querySelectorAll('.project-tab'));
+  const ids = tabButtons.map((b) => b.dataset.tabTarget);
+  const panels = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!tabList || !tabButtons.length || !panels.length) continue;
+
+  const activate = (targetId, focusTab = false) => {
+    if (!ids.includes(targetId)) return;
+    for (const btn of tabButtons) {
+      const active = btn.dataset.tabTarget === targetId;
+      btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
+      if (active && focusTab) btn.focus();
     }
-  }
-}
+    for (const panel of panels) {
+      const active = panel.id === targetId;
+      panel.hidden = !active;
+      if (!active) {
+        const vid = panel.querySelector('video');
+        if (vid && !vid.paused) vid.pause();
+      }
+    }
+  };
 
-if (tabList && tabButtons.length && panels.length) {
   tabList.hidden = false;
-  for (const nextBtn of document.querySelectorAll('[data-next-tab]')) {
+  for (const id of ids) projectToGroup.set(id, activate);
+  tabGroups.push({ ids, activate });
+
+  for (const nextBtn of groupEl.querySelectorAll('[data-next-tab]')) {
     nextBtn.hidden = false;
-    nextBtn.addEventListener('click', () => activateFeaturedTab(nextBtn.dataset.nextTab, true));
+    nextBtn.addEventListener('click', () => activate(nextBtn.dataset.nextTab, true));
   }
   for (const btn of tabButtons) {
-    btn.addEventListener('click', () => activateFeaturedTab(btn.dataset.tabTarget));
+    btn.addEventListener('click', () => activate(btn.dataset.tabTarget));
     btn.addEventListener('keydown', (e) => {
       const idx = tabButtons.indexOf(btn);
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        activateFeaturedTab(tabButtons[(idx + 1) % tabButtons.length].dataset.tabTarget, true);
+        activate(tabButtons[(idx + 1) % tabButtons.length].dataset.tabTarget, true);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        activateFeaturedTab(tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length].dataset.tabTarget, true);
+        activate(tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length].dataset.tabTarget, true);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        activateFeaturedTab(tabButtons[0].dataset.tabTarget, true);
+        activate(tabButtons[0].dataset.tabTarget, true);
       } else if (e.key === 'End') {
         e.preventDefault();
-        activateFeaturedTab(tabButtons[tabButtons.length - 1].dataset.tabTarget, true);
+        activate(tabButtons[tabButtons.length - 1].dataset.tabTarget, true);
       }
     });
   }
+
   const initialHash = location.hash.slice(1);
-  activateFeaturedTab(featuredIds.includes(initialHash) ? initialHash : featuredIds[0]);
+  activate(ids.includes(initialHash) ? initialHash : ids[0]);
 }
 
 // =========================================================================
@@ -431,7 +439,8 @@ if (drawer && backdrop && form && input) {
   };
 
   const highlightProject = (projectId) => {
-    if (featuredIds.includes(projectId)) activateFeaturedTab(projectId);
+    const activateGroup = projectToGroup.get(projectId);
+    if (activateGroup) activateGroup(projectId);
     const target = document.getElementById(projectId);
     if (!target) return;
     closeConcierge();
