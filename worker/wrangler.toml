@@ -1,0 +1,6 @@
+name = "ajani-portfolio-concierge"
+main = "concierge-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://wondrfish.github.io,https://ajanijohnsonswe.great-site.net"
