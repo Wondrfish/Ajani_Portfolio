@@ -7,8 +7,7 @@ const heroPond = document.getElementById('top');
 function syncHeader() {
   if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 18);
   if (conciergeFab && heroPond) {
-    const pastHero = heroPond.getBoundingClientRect().bottom < 120;
-    conciergeFab.classList.toggle('is-visible', pastHero);
+    conciergeFab.classList.toggle('is-visible', heroPond.getBoundingClientRect().bottom < 80);
   }
 }
 syncHeader();
@@ -23,16 +22,16 @@ if (navigator.clipboard?.writeText && copy) {
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(address);
-      status.textContent = 'Email copied';
+      status.textContent = 'Copied';
     } catch {
-      status.textContent = 'Your browser blocked copying. Select the address instead.';
+      status.textContent = 'Copy blocked — select the address instead.';
     }
     setTimeout(() => { status.textContent = ''; }, 3500);
   });
 }
 
 // =========================================================================
-// Koi pond simulation
+// Koi pond simulation (tuned for the sleek horizontal hero banner)
 // Three koi varieties: gold, white with red, and black. [body, marking]
 // =========================================================================
 const KOI = [
@@ -48,7 +47,6 @@ const pause = pond.querySelector('.pause');
 const pen = water.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Where the red sits on a white koi: [from, to, width] along the spine.
 const PATTERNS = [
   [[.4, .4, .13], [1.6, 2.7, .2], [4.1, 4.6, .1]],
   [[.6, 1.7, .17], [3.1, 3.9, .15]],
@@ -56,11 +54,11 @@ const PATTERNS = [
   [[.3, .5, .12], [2.1, 2.4, .22], [3.9, 4.8, .1]],
 ];
 
-const fish = Array.from({ length: 72 }, (_, i) => ({
+const fish = Array.from({ length: 56 }, (_, i) => ({
   kind: [1, 0, 1, 2, 1, 0, 1, 1, 0, 2][i % 10],
   x: 0, y: 0, angle: 0, bend: 0, speed: 0,
-  ring: .12 + .92 * Math.sqrt(Math.random()), pace: 34 + Math.random() * 24,
-  phase: Math.random() * 7, scale: .8 + Math.random() * .45, pattern: PATTERNS[i % PATTERNS.length],
+  ring: .15 + .88 * Math.sqrt(Math.random()), pace: 32 + Math.random() * 24,
+  phase: Math.random() * 7, scale: .74 + Math.random() * .38, pattern: PATTERNS[i % PATTERNS.length],
 }));
 
 let zone, quiet, school = [], length, paused = false, visible = true, frame = 0, last = 0, pointer = null;
@@ -70,63 +68,48 @@ const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
 
 function measure() {
   const box = pond.getBoundingClientRect(), text = intro.getBoundingClientRect();
-  const w = box.width, h = box.height, top = Math.max(0, text.top - box.top);
-  const ratio = clamp(devicePixelRatio || 1, 1, 2); // below 1 (zoomed out), clearing would miss the edges
+  const w = box.width, h = box.height;
+  const ratio = clamp(devicePixelRatio || 1, 1, 2);
   water.width = Math.round(w * ratio);
   water.height = Math.round(h * ratio);
   pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-  // Wide screens: circle in the right-upper water. Narrow ones: circle above the intro.
-  const narrow = text.width > w * .62;
-  // Sticky header sits above .pond, so the full pond height is open water.
-  zone = narrow
-    ? { x: w / 2, y: 0, w, h: Math.max(120, top - 10), rx: w * .46 }
-    : { x: w * .58, y: 0, w, h: Math.max(180, h), rx: w * .4 };
-  quiet = { x: text.left - box.left + text.width / 2, y: (top + h) / 2, w: text.width / 2, h: (h - top) / 2 };
-  length = clamp(Math.sqrt(w * zone.h) / 15, 34, 66);
-  school = fish.slice(0, clamp(Math.round(w * zone.h / 15000), narrow ? 18 : 40, 72));
+  zone = { x: w * .52, y: 0, w, h: Math.max(120, h), rx: w * .48 };
+  quiet = { x: text.left - box.left + text.width / 2, y: text.top - box.top + text.height / 2, w: text.width * .42, h: text.height * .36 };
+  length = clamp(Math.sqrt(w * zone.h) / 14, 30, 52);
+  school = fish.slice(0, clamp(Math.round(w * zone.h / 12000), 18, 48));
 }
 
 function scatter() {
   for (const f of fish) {
     const turn = Math.random() * Math.PI * 2;
     f.x = zone.x + zone.rx * f.ring * Math.cos(turn);
-    f.y = zone.y + zone.h * (.5 + .46 * f.ring * Math.sin(turn));
+    f.y = zone.y + zone.h * (.5 + .42 * f.ring * Math.sin(turn));
     f.angle = Math.atan2(Math.cos(turn) * zone.h, -Math.sin(turn) * zone.w);
   }
 }
 
-// Swim ahead unseen, so no fish starts on top of the text.
 function settle() {
-  for (let i = 0; i < 260; i++) for (const f of school) swim(f, 1 / 30, i / 30);
+  for (let i = 0; i < 160; i++) for (const f of school) swim(f, 1 / 30, i / 30);
 }
 
 function swim(f, dt, time) {
-  const rx = zone.rx, ry = zone.h * .46;
+  const rx = zone.rx, ry = zone.h * .42;
   const nx = (f.x - zone.x) / rx, ny = (f.y - zone.y - zone.h / 2) / ry, r = Math.hypot(nx, ny) || .01;
   let vx = -ny * rx / r, vy = nx * ry / r, rate = 2, speed = f.pace;
   const size = Math.hypot(vx, vy) || 1;
-  const qx = f.x - quiet.x, qy = f.y - quiet.y, room = length * 2;
-  const gap = Math.hypot(Math.max(0, Math.abs(qx) - quiet.w), Math.max(0, Math.abs(qy) - quiet.h));
-  const pull = 1.8 * Math.min(1, gap / (room * 2.5));
-  vx = vx / size + nx / r * (f.ring - r) * pull + Math.cos(time * .5 + f.pace) * .3;
-  vy = vy / size + ny / r * (f.ring - r) * pull + Math.sin(time * .4 + f.pace * 2) * .3;
+  vx = vx / size + nx / r * (f.ring - r) * 1.4 + Math.cos(time * .5 + f.pace) * .3;
+  vy = vy / size + ny / r * (f.ring - r) * 1.4 + Math.sin(time * .4 + f.pace * 2) * .3;
   for (const other of school) {
     const dx = f.x - other.x, dy = f.y - other.y, d = dx * dx + dy * dy;
-    if (d > 0 && d < length * length * 1.2) { vx += dx / d * 22; vy += dy / d * 22; }
+    if (d > 0 && d < length * length * 1.2) { vx += dx / d * 20; vy += dy / d * 20; }
   }
-  if (gap < room) {
-    const push = 5 * (1 - gap / room);
-    vx += Math.sign(qx) * push * (Math.abs(qx) > quiet.w ? .8 : 0);
-    vy -= push * (Math.abs(qx) > quiet.w ? 1 : 1.6);
-    rate = 4;
-  }
-  const floor = zone.y + zone.h - f.y - length * .6;
+  const floor = zone.y + zone.h - f.y - length * .5;
   if (floor < 0) { vy += floor / length * 6; rate = 4; }
-  const roof = f.y - zone.y - length * .7;
+  const roof = f.y - zone.y - length * .5;
   if (roof < 0) { vy -= roof / length * 6; rate = 4; }
   if (pointer) {
     const dx = f.x - pointer.x, dy = f.y - pointer.y, d = Math.hypot(dx, dy);
-    if (d > 0 && d < 140) { vx += dx / d * 4; vy += dy / d * 4; rate = 6; speed *= 1 + 2.4 * (1 - d / 140); }
+    if (d > 0 && d < 120) { vx += dx / d * 4; vy += dy / d * 4; rate = 6; speed *= 1 + 2.2 * (1 - d / 120); }
   }
   const turn = clamp(wrapAngle(Math.atan2(vy, vx) - f.angle), -rate * dt, rate * dt);
   f.angle += turn;
@@ -180,8 +163,8 @@ function fin(x, y, angle, long, wide) {
 function drawFish(f, shadow) {
   const shape = spine(f), { points, size } = shape;
   const [body, marking] = KOI[f.kind], chest = points[1], hip = points[3], tail = points[6];
-  pen.fillStyle = shadow ? 'rgb(11 46 51 / .15)' : body;
-  if (!shadow) pen.globalAlpha = .72;
+  pen.fillStyle = shadow ? 'rgb(11 46 51 / .14)' : body;
+  if (!shadow) pen.globalAlpha = .68;
   const flap = Math.sin(f.phase * .5) * .15;
   fin(chest.x, chest.y, chest.a + .95 + flap, size * .25, size * .07);
   fin(chest.x, chest.y, chest.a - .95 - flap, size * .25, size * .07);
@@ -218,7 +201,7 @@ function drawFish(f, shadow) {
 function draw() {
   pen.clearRect(0, 0, water.width, water.height);
   pen.save();
-  pen.translate(length * .1, length * .18);
+  pen.translate(length * .1, length * .16);
   for (const f of school) drawFish(f, true);
   pen.restore();
   for (const f of school) drawFish(f, false);
@@ -247,7 +230,7 @@ run();
 
 pause.addEventListener('click', () => {
   paused = !paused;
-  pause.textContent = paused ? 'Let the fish swim' : 'Pause the fish';
+  pause.textContent = paused ? 'Swim fish' : 'Pause fish';
   run();
 });
 pond.addEventListener('pointermove', (event) => {
@@ -258,17 +241,71 @@ pond.addEventListener('pointermove', (event) => {
 pond.addEventListener('pointerleave', () => { pointer = null; });
 still.addEventListener('change', run);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(pond);
-const resized = new ResizeObserver(() => {
+new ResizeObserver(() => {
   const old = zone;
   measure();
   for (const f of fish) {
     f.x = zone.x + (f.x - old.x) * zone.rx / old.rx;
     f.y = zone.y + (f.y - old.y) * zone.h / old.h;
   }
-  if (school.some((f) => Math.abs(f.x - quiet.x) < quiet.w + length / 2 && Math.abs(f.y - quiet.y) < quiet.h + length / 2)) settle();
   if (still.matches || paused) draw();
-});
-for (const el of [pond, intro]) resized.observe(el);
+}).observe(pond);
+
+// =========================================================================
+// Horizontal Featured Project Tabs (Master-Detail Switcher)
+// Progressive enhancement: without JS all 3 featured projects display inline.
+// =========================================================================
+const tabList = document.querySelector('.project-tabs');
+const tabButtons = Array.from(document.querySelectorAll('.project-tab'));
+const featuredIds = tabButtons.map((b) => b.dataset.tabTarget);
+const panels = featuredIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+function activateFeaturedTab(targetId, focusTab = false) {
+  if (!featuredIds.includes(targetId)) return;
+  for (const btn of tabButtons) {
+    const active = btn.dataset.tabTarget === targetId;
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
+    if (active && focusTab) btn.focus();
+  }
+  for (const panel of panels) {
+    const active = panel.id === targetId;
+    panel.hidden = !active;
+    if (!active) {
+      const vid = panel.querySelector('video');
+      if (vid && !vid.paused) vid.pause();
+    }
+  }
+}
+
+if (tabList && tabButtons.length && panels.length) {
+  tabList.hidden = false;
+  for (const nextBtn of document.querySelectorAll('[data-next-tab]')) {
+    nextBtn.hidden = false;
+    nextBtn.addEventListener('click', () => activateFeaturedTab(nextBtn.dataset.nextTab, true));
+  }
+  for (const btn of tabButtons) {
+    btn.addEventListener('click', () => activateFeaturedTab(btn.dataset.tabTarget));
+    btn.addEventListener('keydown', (e) => {
+      const idx = tabButtons.indexOf(btn);
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activateFeaturedTab(tabButtons[(idx + 1) % tabButtons.length].dataset.tabTarget, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activateFeaturedTab(tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length].dataset.tabTarget, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activateFeaturedTab(tabButtons[0].dataset.tabTarget, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activateFeaturedTab(tabButtons[tabButtons.length - 1].dataset.tabTarget, true);
+      }
+    });
+  }
+  const initialHash = location.hash.slice(1);
+  activateFeaturedTab(featuredIds.includes(initialHash) ? initialHash : featuredIds[0]);
+}
 
 // =========================================================================
 // Silent trailers
@@ -295,7 +332,7 @@ for (const trailer of document.querySelectorAll('.trailer')) {
   button.addEventListener('click', toggle);
   video.addEventListener('click', toggle);
   watching.set(video, (inView) => {
-    if (inView && auto && !video.ended) video.play().catch(label);
+    if (inView && auto && !video.ended && !video.closest('[hidden]')) video.play().catch(label);
     else if (!inView) video.pause();
   });
   seen.observe(video);
@@ -303,8 +340,6 @@ for (const trailer of document.querySelectorAll('.trailer')) {
 
 // =========================================================================
 // Portfolio & Role-Fit Concierge (Gemini Helium multi-turn Interactions API)
-// Uses a backend proxy URL from <meta name="concierge-endpoint"> when live;
-// otherwise falls back transparently to a grounded local preview router.
 // =========================================================================
 const PROJECTS = [
   {
@@ -313,7 +348,6 @@ const PROJECTS = [
     award: '1st place overall, HackHounds 2026 (plus Best Everyday Use and Best Solo)',
     stack: ['react', 'fastapi', 'claude', 'whisper', 'python', 'ai', 'llm', 'voice', 'video', 'solo', 'hackathon'],
     summary: 'Built solo for HackHounds 2026: players get three rounds to talk their way out of a viral scandal. Five AI personas (from an angry mob to a nervous sponsor) respond and update reputation scores, and a recorded video apology is judged on camera too.',
-    url: 'https://github.com/Wondrfish/Ratio-d',
   },
   {
     id: 'creatormarket',
@@ -321,7 +355,6 @@ const PROJECTS = [
     award: 'Winner, T. Rowe Price NextGen Finance Innovation Challenge at hackUMBC 2026',
     stack: ['react', 'fastapi', 'postgresql', 'postgres', 'sql', 'database', 'backend', 'api', 'youtube', 'gemini', 'finance', 'fintech', 'hackathon', 'idempotency'],
     summary: 'Paper-trading app treating YouTube channels like stocks. Scores weight recent video performance (70%), subscribers (20%), and engagement (10%) with dynamic reweighting when a stat is hidden. Trades lock the portfolio in PostgreSQL and use idempotency keys to prevent duplicate orders.',
-    url: 'https://github.com/Wondrfish/HackUMBC-stockIDEA',
   },
   {
     id: 'draft-room',
@@ -329,7 +362,6 @@ const PROJECTS = [
     award: 'Deterministic browser simulation with 78 automated tests',
     stack: ['javascript', 'three.js', 'threejs', 'gsap', 'python', 'frontend', 'browser', 'simulation', 'testing', 'tests', 'nfl', 'game', '3d'],
     summary: 'An NFL GM simulator covering all 32 teams, 250 prospects, and rival AI trade calls. Runs entirely in the browser with deterministic seeded drafts so any draft can be replayed identically, backed by 78 automated tests.',
-    url: 'https://github.com/Wondrfish/draft-room',
   },
   {
     id: 'seefood',
@@ -337,7 +369,6 @@ const PROJECTS = [
     award: '54% → 82% accuracy via transfer learning',
     stack: ['python', 'tensorflow', 'keras', 'mobilenet', 'mobilenetv2', 'ml', 'ai', 'machine learning', 'computer vision', 'image', 'classification'],
     summary: 'Classifies food photos into 11 categories. A network trained from scratch stalled near 53.5% validation accuracy; switching to transfer learning with MobileNetV2 lifted test accuracy to 82% across 3,347 unseen photos.',
-    url: 'https://github.com/Wondrfish/SEEFood',
   },
   {
     id: 'break-away',
@@ -345,7 +376,6 @@ const PROJECTS = [
     award: '3D getaway game',
     stack: ['unity', 'c#', 'csharp', 'game', 'gamedev', '3d'],
     summary: 'A 3D police-chase getaway game built in Unity and C#. Outrun five police cars for three minutes while grabbing coins and power-ups that shrink you, slow time, or teleport you.',
-    url: 'https://github.com/Wondrfish/Break-Away',
   },
   {
     id: 'hydrotrack',
@@ -353,7 +383,6 @@ const PROJECTS = [
     award: 'Offline-first Android app',
     stack: ['kotlin', 'room', 'android', 'mobile', 'sqlite', 'database'],
     summary: 'An Android water tracker using Kotlin and Room. Entries persist on the device across restarts and recalculate the daily average live.',
-    url: 'https://github.com/Wondrfish/Hydro-track-pt-1',
   },
 ];
 
@@ -384,17 +413,14 @@ let busy = false;
 let localTurnCount = 0;
 
 if (drawer && backdrop && form && input) {
-  // Reveal all progressive-enhancement concierge triggers once JS is ready.
   for (const el of document.querySelectorAll('[data-open-concierge], [data-ask-project]')) {
     el.hidden = false;
   }
 
   const updateModeBadge = (live, fallbackNote) => {
-    if (live) {
-      modeLabel.textContent = 'Live · Powered by Gemini Helium';
-    } else {
-      modeLabel.textContent = fallbackNote || 'Preview mode · Local knowledge router';
-    }
+    modeLabel.textContent = live
+      ? 'Live · Powered by Gemini Helium'
+      : (fallbackNote || 'Preview mode · Local knowledge router');
   };
   updateModeBadge(Boolean(CONCIERGE_ENDPOINT));
 
@@ -410,6 +436,7 @@ if (drawer && backdrop && form && input) {
   };
 
   const highlightProject = (projectId) => {
+    if (featuredIds.includes(projectId)) activateFeaturedTab(projectId);
     const target = document.getElementById(projectId);
     if (!target) return;
     closeConcierge();
@@ -472,20 +499,18 @@ if (drawer && backdrop && form && input) {
     renderSuggestions(DEFAULT_SUGGESTIONS);
   };
 
-  // Grounded local preview router so GitHub Pages works usefully out of the box.
   const localAnswer = (raw) => {
     const q = raw.toLowerCase();
     localTurnCount += 1;
 
     if (/\b(hi|hello|hey|who is|about|baltimore|contact|email|hire|reach)\b/.test(q) && q.split(/\s+/).length < 9) {
       return {
-        reply: 'Ajani Johnson (Wondrfish) is a software engineer in Baltimore who builds software around hard decisions and measurable outcomes. You can reach him directly at Ajanimjohnson@gmail.com, or start with Ratio’d and CreatorMarket.',
+        reply: 'Ajani Johnson (Wondrfish) is a software engineer in Baltimore who builds software around hard decisions and measurable outcomes. Reach him at Ajanimjohnson@gmail.com, or start with Ratio’d and CreatorMarket.',
         recommended_projects: [{ id: 'ratiod', reason: '1st place overall, HackHounds 2026' }, { id: 'creatormarket', reason: 'Challenge winner, hackUMBC 2026' }],
         suggest_email: true,
         follow_ups: ['What are his 2026 hackathon wins?', 'Show backend & PostgreSQL work', 'Best frontend showcase?'],
       };
     }
-
     if (/\b(hackathon|win|won|award|prize|hackhounds|hackumbc|t\.?\s*rowe)\b/.test(q)) {
       return {
         reply: 'Ajani won twice in 2026: Ratio’d took 1st place overall (plus Best Everyday Use and Best Solo) at HackHounds 2026, and CreatorMarket won T. Rowe Price’s NextGen Finance Innovation Challenge at hackUMBC 2026.',
@@ -494,28 +519,24 @@ if (drawer && backdrop && form && input) {
         follow_ups: ['How does CreatorMarket prevent double-buys?', 'Walk me through Ratio’d', 'Show Draft Room'],
       };
     }
-
     if (/\b(seefood|mobilenet|tensorflow|keras|accuracy|vision|food)\b/.test(q)) {
       return {
-        reply: 'SEEFood sorts food photos into 11 categories. Ajani’s first network trained from scratch stalled at 53.5% validation accuracy, and transfer learning with MobileNetV2 lifted test accuracy to 82% on 3,347 unseen photos.',
+        reply: 'SEEFood sorts food photos into 11 categories. Transfer learning with MobileNetV2 lifted accuracy from 53.5% validation to 82% on 3,347 unseen test photos.',
         recommended_projects: [{ id: 'seefood', reason: 'TensorFlow + MobileNetV2 transfer learning' }],
         suggest_email: false,
         follow_ups: ['Which projects use AI or LLMs?', 'Show backend work', 'Email Ajani'],
       };
     }
-
     if (/\b(draft|nfl|gm|seed|replay|three\.?js|gsap|trade)\b/.test(q)) {
       return {
-        reply: 'Draft Room runs entirely in the browser: pick any of 32 NFL teams, scout 250 prospects, and handle rival AI trade calls. Every draft is deterministically seeded so it can be replayed identically, backed by 78 automated tests.',
+        reply: 'Draft Room runs entirely in the browser: pick any of 32 NFL teams, scout 250 prospects, and handle rival AI trade calls. Deterministic seeded drafts allow exact replays, backed by 78 automated tests.',
         recommended_projects: [{ id: 'draft-room', reason: 'Seeded browser simulation with 78 tests' }],
         suggest_email: false,
         follow_ups: ['Other interactive projects?', 'Show his hackathon winners', 'Which stack does he use?'],
       };
     }
-
     if (/\b(hydro|kotlin|room|android|mobile|water|unity|c#|break away|game)\b/.test(q)) {
-      const mobile = /\b(hydro|kotlin|room|android|mobile|water)\b/.test(q);
-      const picked = mobile ? PROJECTS[5] : PROJECTS[4];
+      const picked = /\b(hydro|kotlin|room|android|mobile|water)\b/.test(q) ? PROJECTS[5] : PROJECTS[4];
       return {
         reply: picked.summary,
         recommended_projects: [{ id: picked.id, reason: picked.award }],
@@ -524,22 +545,18 @@ if (drawer && backdrop && form && input) {
       };
     }
 
-    // Keyword scoring across all 6 projects for pasted job descriptions / role-fit questions.
     const scores = PROJECTS.map((p) => {
       let score = 0;
-      for (const kw of p.stack) {
-        if (q.includes(kw)) score += kw.length > 3 ? 3 : 2;
-      }
+      for (const kw of p.stack) if (q.includes(kw)) score += kw.length > 3 ? 3 : 2;
       if (q.includes(p.title.toLowerCase())) score += 6;
       return { project: p, score };
     }).sort((a, b) => b.score - a.score);
 
     const matched = scores.filter((s) => s.score > 0).slice(0, 2);
     if (matched.length > 0) {
-      const names = matched.map((m) => m.project.title).join(' and ');
       const lead = matched[0].project;
       return {
-        reply: `Best match for that ask: ${names}. Start with ${lead.title} — ${lead.summary}`,
+        reply: `Best match for that ask: ${matched.map((m) => m.project.title).join(' and ')}. Start with ${lead.title} — ${lead.summary}`,
         recommended_projects: matched.map((m) => ({ id: m.project.id, reason: m.project.award })),
         suggest_email: /\b(hire|role|job|position|team|senior|junior|intern|contract|looking for|we're|we’re)\b/.test(q) || localTurnCount >= 2,
         follow_ups: ['What did Ajani build alone?', 'Show all AI/ML work', 'How can I reach him?'],
@@ -547,7 +564,7 @@ if (drawer && backdrop && form && input) {
     }
 
     return {
-      reply: 'Ajani’s strongest starting trio is Ratio’d (solo AI hackathon winner), CreatorMarket (FastAPI + PostgreSQL + Gemini finance app), and Draft Room (deterministic browser simulation with 78 tests). Mention a stack like PostgreSQL, React, Python, TensorFlow, or Unity and I’ll pinpoint the closest match.',
+      reply: 'Ajani’s strongest starting trio is Ratio’d (solo AI hackathon winner), CreatorMarket (FastAPI + PostgreSQL + Gemini finance app), and Draft Room (deterministic browser simulation with 78 tests). Mention a stack like PostgreSQL, React, Python, TensorFlow, or Unity to pinpoint the best fit.',
       recommended_projects: [
         { id: 'ratiod', reason: '1st place overall, HackHounds 2026' },
         { id: 'creatormarket', reason: 'PostgreSQL locking + Gemini' },
@@ -584,10 +601,7 @@ if (drawer && backdrop && form && input) {
         const res = await fetch(CONCIERGE_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: text,
-            previous_interaction_id: interactionId,
-          }),
+          body: JSON.stringify({ message: text, previous_interaction_id: interactionId }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         data = await res.json();
@@ -640,18 +654,10 @@ if (drawer && backdrop && form && input) {
   }
   closeBtn.addEventListener('click', closeConcierge);
   backdrop.addEventListener('click', closeConcierge);
-  resetBtn.addEventListener('click', () => {
-    seedWelcome();
-    input.focus();
-  });
+  resetBtn.addEventListener('click', () => { seedWelcome(); input.focus(); });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    sendMessage(input.value);
-  });
-  input.addEventListener('input', () => {
-    countEl.textContent = `${input.value.length} / 800 · Enter to send`;
-  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(input.value); });
+  input.addEventListener('input', () => { countEl.textContent = `${input.value.length} / 800 · Enter to send`; });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -659,7 +665,6 @@ if (drawer && backdrop && form && input) {
     }
   });
 
-  // PC-first keyboard shortcuts: Ctrl/Cmd+K or '/' opens concierge; Esc closes.
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     const editing = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
@@ -672,13 +677,8 @@ if (drawer && backdrop && form && input) {
       const focusable = Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
       if (focusable.length) {
         const first = focusable[0], lastEl = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          lastEl.focus();
-        } else if (!e.shiftKey && document.activeElement === lastEl) {
-          e.preventDefault();
-          first.focus();
-        }
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
       }
       return;
     }
